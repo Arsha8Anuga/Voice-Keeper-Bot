@@ -1,0 +1,22 @@
+services:
+  voice-keeper:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: discord-voice-keeper:latest
+    container_name: discord-voice-keeper
+    restart: unless-stopped
+    stop_grace_period: 10s
+    environment:
+      DISCORD_TOKEN: ${DISCORD_TOKEN}
+      VOICE_CHANNEL_ID: ${VOICE_CHANNEL_ID}
+      RECONNECT_INTERVAL_SECONDS: ${RECONNECT_INTERVAL_SECONDS:-30}
+      RECONNECT_DELAY_SECONDS: ${RECONNECT_DELAY_SECONDS:-3}
+      SELF_DEAF: ${SELF_DEAF:-true}
+      SELF_MUTE: ${SELF_MUTE:-true}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
